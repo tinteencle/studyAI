@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>StudyAI</title>
+<meta name="claude:search" content="StudyAI là hệ thống dạy học và đánh giá giáo dục AI cho lớp 10, 11, 12, mỗi lớp 12 tiết, bằng tiếng Việt. Giáo viên mở từng tiết trong danh sách thẻ bài màu vàng có hình tròn và robot dẫn đường; xem yêu cầu cần đạt, chỉ báo môn học, phiếu học tập, chơi đố nhanh; nhập bài làm, để AI chấm nháp theo rubric rồi duyệt và xem kết quả. Còn gọi là giáo án AI THPT, chấm bài rubric.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a class="ten" href="#chuong-trinh"><span id="logo"></span><b>StudyAI</b></a><nav id="nav" aria-label="Các phần"></nav><div class="lop" role="group" aria-label="Chọn lớp"><span>Lớp</span><button class="bul l10" data-a="lop" data-g="10" aria-label="Lớp 10">10</button><button class="bul l11" data-a="lop" data-g="11" aria-label="Lớp 11">11</button><button class="bul l12" data-a="lop" data-g="12" aria-label="Lớp 12">12</button></div></div></header>
+<div id="chon"><label for="ti">Tiết</label><select id="ti"></select></div>
+<main id="m"></main>
+<footer><div class="in stackv"><p>Yêu cầu cần đạt và mô tả năng lực trích từ Khung nội dung giáo dục AI kèm Quyết định 2422/QĐ-BGDĐT. Cách chia tiết, nhiệm vụ, câu hỏi và chỉ báo theo môn là đề xuất để giáo viên điều chỉnh.</p><p id="st"></p></div></footer>
+<div id="dh" hidden><b></b><span></span><button data-a="dung-gio">Dừng</button></div><div id="toast" role="status"></div>
+<script src="data.js"></script><script src="bank.js"></script><script src="gfx.js"></script><script src="app.js"></script></body></html>
