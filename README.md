@@ -2,33 +2,51 @@
 
 Hệ thống dạy học và đánh giá nội dung giáo dục AI cho lớp 10, 11, 12, mỗi lớp 12 tiết.
 
+## Cách chia 12 tiết
+
+- **Chuyên đề Tin học, 4 tiết**: hai buổi, mỗi buổi 2 tiết, ở phòng thực hành hoặc nhà đa năng.
+- **8 tiết trong các môn khác**, dạy tại lớp, gộp thành ba chủ đề mỗi lớp.
+
+| Lớp | Chuyên đề Tin học | Chủ đề 1 | Chủ đề 2 | Chủ đề 3 |
+|---|---|---|---|---|
+| 10 | Bài 4 / Bài 5, 6 | Bài 1, 2 | Bài 3 | Bài 7, 8 |
+| 11 | Bài 5 / Bài 6, 4 | Bài 1, 3 | Bài 2 | Bài 7, 8 |
+| 12 | Bài 4 / Bài 5 | Bài 1 | Bài 2, 3 | Bài 6, 7 |
+
+Muốn chia lại, sửa `PLAN` trong `khung.js`. Môn chủ trì của từng bài là trường `mon` trong `noi-dung/`.
+
 ## Có gì
 
-- 36 tiết theo chuyên đề: câu hỏi mở bài, tiến trình 45 phút có bấm giờ, vai trong nhóm, phiếu học tập, liên kết video.
-- Hai trò chơi: đố nhanh 20 giây và phân loại tình huống, chơi cá nhân hoặc theo đội.
+- 23 bài học: video có lời đọc và phụ đề, yêu cầu cần đạt, mục tiêu, chỉ báo môn học, tình huống nhóm, tiến trình có bấm giờ, phiếu học tập.
+- 9 trò chơi ôn tập, chơi cá nhân hoặc 2–4 đội: Chiếc nón kì diệu, Vượt chướng ngại vật, Đường đua Bít, Ghép nối, Lật thẻ trí nhớ, Điền khuyết, Xếp vào nhóm, Đố nhanh, Nên hay không nên.
 - Nộp và chấm bài theo rubric: AI chấm nháp và phải trích câu trong bài, giáo viên duyệt thì kết quả mới được tính.
 - Kết quả theo bốn miền năng lực, tải được tệp CSV.
-- Tra cứu yêu cầu cần đạt.
 
 ## Tệp
 
 | Tệp | Nội dung |
 |---|---|
-| `index.html` | Khung trang |
-| `style.css` | Giao diện |
-| `gfx.js` | Biểu tượng, linh vật và logo SVG |
-| `data.js` | Yêu cầu cần đạt và phân phối 36 tiết |
-| `bank.js` | Ngân hàng câu hỏi, tình huống |
-| `app.js` | Hoạt động của ứng dụng |
+| `khung.js` | Tên bài, số tiết, mục tiêu, hoạt động, sản phẩm, cách chia chuyên đề |
+| `noi-dung/lop10.js`, `lop11.js`, `lop12.js` | Kịch bản video, câu hỏi, dữ liệu trò chơi, tình huống |
+| `noi-dung/kiem.js` | Kiểm tra dữ liệu sau khi sửa: `node noi-dung/kiem.js` |
+| `video/` | 23 video, ảnh bìa, mốc thời gian |
+| `tro-choi.js` | Bảy trò chơi theo lượt và luật chơi |
+| `data.js`, `bank.js` | Yêu cầu cần đạt; ngân hàng câu hỏi chung |
+| `app.js`, `style.css`, `gfx.js`, `index.html` | Ứng dụng, giao diện, hình vẽ |
+
+Sửa lời trong `noi-dung/` không làm đổi video đã dựng.
 
 ## Chạy
 
 Không cần cài đặt hay biên dịch: mở `index.html` bằng trình duyệt.
 
-Khi mở ngoài claude.ai, bài học, trò chơi và tra cứu vẫn dùng được, nhưng **AI chấm bài, lưu dữ liệu lâu dài và tải tệp không hoạt động**, vì ba phần này dùng dịch vụ của Claude Artifacts. Bài nhập vào sẽ mất khi đóng trang.
+Khi mở ngoài claude.ai, bài học, video, trò chơi và tra cứu vẫn dùng được, nhưng **AI chấm bài, lưu dữ liệu lâu dài và tải tệp không hoạt động**, vì ba phần này dùng dịch vụ của Claude Artifacts. Bài nhập vào sẽ mất khi đóng trang.
 
 ## Nguồn nội dung
 
-Yêu cầu cần đạt và mô tả năng lực trích từ Khung nội dung giáo dục AI kèm Quyết định 2422/QĐ-BGDĐT. Cách chia tiết, nhiệm vụ, câu hỏi, câu đố và chỉ báo theo môn là đề xuất, cần tổ chuyên môn duyệt lại. Điểm số chỉ để tham khảo: Khung không đặt đầu điểm riêng cho nội dung AI.
+- Yêu cầu cần đạt và mô tả năng lực: Khung nội dung giáo dục AI kèm Quyết định 2422/QĐ-BGDĐT.
+- Tên bài, số tiết, mục tiêu, hoạt động, sản phẩm: tài liệu "Các nội dung lưu ý" cấp THPT.
+- Cách gộp chuyên đề, kịch bản video, trò chơi, tình huống và chỉ báo theo môn là đề xuất, cần tổ chuyên môn duyệt lại. Số liệu trong tình huống là giả định. Điểm số chỉ để tham khảo.
+- Giọng đọc video là giọng máy, tạo bằng [Piper](https://github.com/OHF-Voice/piper1-gpl) với dữ liệu giọng [VAIS-1000](https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Không đưa bài làm hoặc thông tin học sinh vào kho mã này.
